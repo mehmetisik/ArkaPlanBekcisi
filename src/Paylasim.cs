@@ -168,7 +168,6 @@ namespace ArkaPlanBekcisi
             return all;
         }
 
-        /// Paylasim izinleri okunur yaziyla: "Herkes: okuma; mehme: tam denetim"
         public static string Who(string sddl)
         {
             if (sddl == "") return "Herkes: tam denetim";
