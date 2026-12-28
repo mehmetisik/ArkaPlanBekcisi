@@ -39,6 +39,8 @@ namespace ArkaPlanBekcisi
         public static string Get(string id) { string v; lock (gate) return Load().TryGetValue(id, out v) ? v : null; }
         /// Ilk saklanan asil deger korunur
         public static void Keep(string id, string value) { lock (gate) { Dictionary<string, string> d = Load(); if (d.ContainsKey(id)) return; d[id] = value; Save(d); } }
+        /// Var olanin yerine yazar (2.42)
+        public static void Put(string id, string value) { lock (gate) { Dictionary<string, string> d = Load(); d[id] = value; Save(d); } }
         public static void Drop(string id) { lock (gate) { Dictionary<string, string> d = Load(); if (d.Remove(id)) Save(d); } }
         /// Adi boyle baslayan saklanmis degerler (2.14)
         public static List<KeyValuePair<string, string>> Starting(string prefix) { lock (gate) return Load().Where(x => x.Key.StartsWith(prefix, StringComparison.Ordinal)).ToList(); }

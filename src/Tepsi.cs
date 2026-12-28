@@ -136,6 +136,15 @@ namespace ArkaPlanBekcisi
                 Say("Disk alanı sayfasında başlattığın iş sürüyor. Bitmesini bekle ya da üstteki \"Durdur\"a bas, sonra kapat.");
                 return;
             }
+            // Surucu kurulurken de (2.42)
+            if (DriverWorking && e.CloseReason == CloseReason.UserClosing)
+            {
+                e.Cancel = true;
+                quitting = false;
+                base.OnFormClosing(e);
+                Say("Sürücüler sayfasında başlattığın iş sürüyor. Bitmesini bekle, sonra kapat.");
+                return;
+            }
             // Bilgisayar kapanirken ya da yonetici olarak yeniden acilirken sorma
             if (!quitting && e.CloseReason == CloseReason.UserClosing && (CloseAnswer != null || Answer == null))
             {

@@ -238,12 +238,11 @@ static partial class Test
         Wait(() => f.DriversLoaded, 60000);
         Application.DoEvents();
         Grid g = Find<Grid>(f, x => x.Columns[0].Text == "Aygıt");
-        int hidden = Rows<DriverRow>(g);
+        int shown = Rows<DriverRow>(g);
         CheckBox all = Find<CheckBox>(f, x => x.AccessibleName == "Microsoft sürücülerini de göster");
-        all.Checked = true;
-        Application.DoEvents();
-        Check(hidden == 2 && Rows<DriverRow>(g) == 3, "Microsoft suruculeri istenince gorunur (" + hidden + " / " + Rows<DriverRow>(g) + ", " + g.Items.Count + ")");
         all.Checked = false;
+        Application.DoEvents();
+        Check(shown == 3 && Rows<DriverRow>(g) == 2, "butun aygitlar gorunur, Microsoft olanlar istenince gizlenir (" + shown + " / " + Rows<DriverRow>(g) + ", " + g.Items.Count + ")");
         Select<DriverRow>(g, x => x.Provider == "Realtek");
         Check(Find<Label>(f, x => x.Visible && x.Text.Contains("Eski bir sürücü")) != null, "eski surucu belirtilir");
         Drivers.Fake = null;

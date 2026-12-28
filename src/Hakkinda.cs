@@ -13,8 +13,8 @@ namespace ArkaPlanBekcisi
     public class AboutForm : Form
     {
         const string Program = "Arka Plan Bekçisi";
-        public const string Surum = "2.41";
-        const string Tarih = "27.12.2026";
+        public const string Surum = "2.43";
+        const string Tarih = "28.12.2026";
         const string Gelistiren = "Mehmet Işık";
         const string Kodlayan = "Claude (Anthropic'in yapay zekâ asistanı)";
 
@@ -174,13 +174,14 @@ namespace ArkaPlanBekcisi
             Head(r, "Güvenlik");
             Items(r,
                 "Kendiliğinden hiçbir şey silinmez. Silen ya da kaldıran işler (geçici dosyalar, program kaldırma) önce ne olacağını söyleyip sorar.",
-                "Sürücüler, antivirüs ve Windows'un kendi servisleri buradan değiştirilemez.",
+                "Antivirüs ve Windows'un kendi servisleri buradan değiştirilemez. Sürücü yalnızca sen \"Yedekle ve kur\" dersen değişir; BIOS, disk, yonga seti ve ekran kartı için yalnızca bilgi verilir.",
                 "Çarpıya basıp \"Saatin yanına küçült\" dersen ölçüm durur, yalnızca yarım saatte bir kısa bir denetim yapılır. \"Kapat\" dersen tamamen kapanır.",
                 "Kendiliğinden internete hiçbir şey gönderilmez. Yalnızca Araçlar > Ağ > \"Bağlantıyı dene\"ye basınca modeme ve 1.1.1.1'e ping gider, \"Uzak durum\"da \"İnternet ping'ini başlat\"a basınca izlenen bilgisayardan 1.1.1.1'e ping gider (bağlıyken modeme kendiliğinden); \"Ağı tara\"ya basınca yalnızca evindeki ağa (cihazlara ve modeme) soru gider; \"İnternet kesintileri\"nde yalnızca sen \"Kaydı başlat\" dersen, durdurana kadar 5 saniyede bir modeme ve 1.1.1.1'e ping gider.",
                 "Ağ trafiği yalnızca \"İzlemeyi başlat\"a basınca izlenir; yakalanan içerik yalnızca bellekte durur. Diske yalnızca sen \"Wireshark dosyası kaydet\" dersen yazılır.",
                 "Disk etkinliği de yalnızca \"İzlemeyi başlat\"a basınca izlenir; dosyaların içine bakılmaz, yalnızca adı, boyutu ve programı görülür ve yalnızca bellekte durur.",
                 "Uzak izleme yalnızca evindeki ağda çalışır (internetten bağlanılamaz) ve yalnızca izler: öbür bilgisayara komut gönderilmez, orada hiçbir şey değiştirilemez. Bağlantı eşleşme koduyla kurulur ve şifrelidir; kod bu bilgisayarda Windows'un korumasıyla saklanır.",
-                "Cihaz üreticileri programın içindeki listeden bulunur; internete sorulmaz. Kurulu programlar, hosts dosyası, disk ve sürücü sayfaları yalnızca okur.",
+                "Cihaz üreticileri programın içindeki listeden bulunur; internete sorulmaz. Kurulu programlar, hosts dosyası ve disk sağlığı sayfaları yalnızca okur.",
+                "Sürücüler sayfasında yalnızca \"Yeni sürüm ara\"ya basınca aygıtın model kodu Microsoft'un sürücü kataloğuna sorulur (seri numarası gönderilmez); \"Katalogda ara\" aynı kodu tarayıcıda açar; \"İnternette ara\" tarayıcıda aygıtın ya da bilgisayarın modelini Google'da aratır.",
                 "Güncellemeler yalnızca \"Denetle\"ye basınca winget ile Microsoft'un program deposuna sorulur; kurulu program bilgisi gönderilmez, yalnızca güncel sürümler indirilir.",
                 "Format yedeğinde Wi-Fi şifreleri düz yazıyla durur (formattan sonra lazım olsun diye). Yedeği kimseyle paylaşma; işin bitince silebilirsin.",
                 "Sağlık raporu bilgisayarın adını, kullanıcı adını, seri numarasını, ürün anahtarını ve MAC adreslerini yazmaz; göndermeden önce okuyabilirsin.",
@@ -328,6 +329,12 @@ namespace ArkaPlanBekcisi
                 "\"Dokunma\" bölümü kapalı gelir; başlığına tıklayınca neyin neden kilitli olduğu görünür. Korumak istediğin bir klasöre sağ tıklayıp \"Bulunduğu klasör kalsın\" diyebilirsin.",
                 "\"Disk sağlığı\": SSD yıpranması, sıcaklık ve hata sayıları. Ayrıntılar yönetici ister. Kırmızı bir değer görürsen önce yedeğini al.",
                 "\"Uygulama çökmeleri\": son 90 günde çöken ya da donan programlar ve çöken parça. \"Sürücüler\": aygıt sürücülerinin sürümü ve tarihi.");
+            Head(r, "Sorun çıkaran aygıtın sürücüsünü yenilemek");
+            Steps(r,
+                "\"Bilgisayarım\" > \"Sürücüler\"de aygıtı seç (ör. sık kopan Bluetooth), \"Yeni sürüm ara\"ya bas.",
+                "Yenisi varsa \"Yedekle ve kur\": şimdiki sürücü yedeklenir, yenisi Microsoft'tan iner, imzası denetlenir ve kurulur. Yönetici izni ister; bazen yeniden başlatma gerekir.",
+                "Daha kötü olduysa \"Eski sürücüye dön\" ya da \"Geri al\".");
+            Items(r, "Sorunsuz çalışan aygıtın sürücüsünü yenilemen gerekmez.", "Kendin aramak istersen aygıta sağ tıkla: \"Kimliği kopyala\" ya da \"Katalogda ara\". Buradan elle indirdiğin sürücüyü Bekçi yedeklemez.", "En üstteki BIOS satırı yalnızca bilgi verir; BIOS buradan güncellenmez, yarıda kalırsa bilgisayar açılmayabilir.");
             Head(r, "Format atmadan önce");
             Steps(r,
                 "USB belleği tak. \"Araçlar\" > \"Yedek\" > \"Yedekle…\"ye bas ve USB belleği seç (yönetici izni ister).",
@@ -473,6 +480,13 @@ namespace ArkaPlanBekcisi
         // En yeni en üstte
         void GecmisPage(RichTextBox r)
         {
+            Head(r, "Sürüm 2.43 — 28.12.2026");
+            Items(r, "\"Sürücüler\" bütün aygıtları gösterir ve yanlarında donanım kimlikleri yazar; sürücüsü olmayan ya da çalışmayanlar ayrı bölümde.",
+                "Sağ tık: \"Kimliği kopyala\" ve \"Katalogda ara\" (tarayıcıda Microsoft'un kataloğunu o kimlikle açar).");
+            Head(r, "Sürüm 2.42 — 27.12.2026");
+            Items(r, "\"Sürücüler\" sayfasında artık seçtiğin aygıt için Microsoft'un kataloğunda yeni sürüm aranabiliyor (\"Yeni sürüm ara\").",
+                "\"Yedekle ve kur\": önce şimdiki sürücü yedeklenir; yedek alınamazsa ya da Microsoft imzası yoksa kurulmaz. \"Eski sürücüye dön\" ve \"Geri al\" eskisini geri getirir.",
+                "BIOS sürümü ve tarihi en üstte; yenisi var mı diye bakılabilir ama buradan güncellenmez.");
             Head(r, "Sürüm 2.41 — 27.12.2026");
             Items(r, "\"Diskler\" > \"Disk alanı\" artık yalnızca göstermiyor: bulduklarını \"Gereksiz\", \"Sen karar ver\" ve \"Dokunma\" diye ayırır.",
                 "\"Gereksizleri temizle\": geçici dosyalar, tarayıcı önbelleği ve eski hata raporları tek pencereden silinir. Şifre, çerez ve geçmişe dokunulmaz.",

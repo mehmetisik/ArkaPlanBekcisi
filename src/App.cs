@@ -14,7 +14,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Arka Plan Bekçisi")]
 [assembly: AssemblyProduct("Arka Plan Bekçisi")]
-[assembly: AssemblyVersion("2.41.0.0")]
+[assembly: AssemblyVersion("2.43.0.0")]
 
 namespace ArkaPlanBekcisi
 {
@@ -911,7 +911,8 @@ namespace ArkaPlanBekcisi
             if (s is RemoteProgram || s is RemoteNet) { string rn = s is RemoteProgram ? ((RemoteProgram)s).Ad : ((RemoteNet)s).Ad; Item(m, "Program adını kopyala (" + rn + ")", true, () => Copy(rn)); Item(m, "Bilgiyi kopyala", true, () => Copy(details[tabs.SelectedIndex].Text)); return; }
             if (s is RootCert) { RootCert x = (RootCert)s; Item(m, "Bilgiyi kopyala", true, () => Copy(details[tabs.SelectedIndex].Text)); Item(m, "Parmak izini kopyala", true, () => Copy(x.Thumb)); return; }
             if (s is UsbDevice || s is SleepRow || s is Account) { Item(m, "Bilgiyi kopyala", true, () => Copy(details[tabs.SelectedIndex].Text)); return; }
-            if (s is BootRow || s is HostLine || s is AppCrash || s is DiskFact || s is DriverRow) { Item(m, "Bilgiyi kopyala", true, () => Copy(details[tabs.SelectedIndex].Text)); return; }
+            if (s is BootRow || s is HostLine || s is AppCrash || s is DiskFact) { Item(m, "Bilgiyi kopyala", true, () => Copy(details[tabs.SelectedIndex].Text)); return; }
+            if (s is DriverRow) { DriverMenu(m, (DriverRow)s); return; }
             if (s is SpaceItem) { SpaceMenu(m, (SpaceItem)s); return; }
             if (s is Junk) { Item(m, spaceDelete.Text, spaceDelete.Enabled, DeleteSpace); return; }
             if (s is Flow) { Item(m, "İçeriği kopyala", content.Text != "", () => Copy(content.Text)); Item(m, "Karşı adresi kopyala", true, () => Copy(((Flow)s).Remote.ToString())); return; }
@@ -1879,6 +1880,7 @@ namespace ArkaPlanBekcisi
         void RestartAsAdmin()
         {
             if (SpaceWorking) { Say("Önce disk alanı sayfasında süren işin bitmesini bekle."); return; }
+            if (DriverWorking) { Say("Önce sürücü işinin bitmesini bekle."); return; }
             if (Answer != null) return; // testler "evet" derken gercekten yonetici kopya acilmasin (2.38)
             try
             {

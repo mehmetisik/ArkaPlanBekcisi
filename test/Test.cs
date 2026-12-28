@@ -51,6 +51,7 @@ static partial class Test
         if (args[0] == "/durum") return RealHome(args[1]);
         if (args[0] == "/duvar-ekran") return RealWallPage(args[1], args[2]);
         if (args[0] == "/duvar") return RealWall(args[1]);
+        if (args[0] == "/surucu") return RealDrivers(args[1]);
         if (args[0] == "/telefon") return RealPhone(args[1]);
         string temp = Path.Combine(Path.GetTempPath(), "ArkaPlanBekcisiTest-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(temp);
@@ -75,6 +76,7 @@ static partial class Test
             if (group == "" || group == "6") { UiHome(temp, args[0]); UiLines(temp, args[0]); } // 2.35: Durum, 2.36: kesintiler
             if (group == "" || group == "7") UiWall(temp, args[0]); // 2.38: guvenlik duvari
             if (group == "" || group == "8") UiSpace(temp, args[0]); // 2.41: yer acma
+            if (group == "" || group == "9") UiDrivers(temp, args[0]); // 2.42: surucu arama ve kurma
             if (group == "" || group == "1") HiddenStart(temp);
             if (group == "" || group == "4") Measurement(); // islemci yukunu olcer: tek basina calistirin
         }

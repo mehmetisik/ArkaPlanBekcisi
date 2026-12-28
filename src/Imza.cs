@@ -154,6 +154,13 @@ namespace ArkaPlanBekcisi
             return Names(new X509Certificate2(X509Certificate.CreateFromSignedFile(path)));
         }
 
+        /// Dosyanin icindeki gecerli imzanin sahibi; imza yoksa ya da bozuksa null (indirilen surucu paketi, 2.42)
+        public static string Signer(string path)
+        {
+            try { string[] n = Embedded(path); return n == null ? null : n[1]; }
+            catch (Exception e) { if (!Expected(e)) throw; return null; }
+        }
+
         static string[] Names(X509Certificate2 c) { return new[] { c.GetNameInfo(X509NameType.SimpleName, false), c.Subject }; }
 
         static bool Trusted(string path)

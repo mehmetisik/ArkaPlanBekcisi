@@ -76,6 +76,8 @@ namespace ArkaPlanBekcisi
             AddJob(TabPhone, "Durdur", () => phoneWorking && phoneLong ? "Telefonla dosya kopyalanıyor" : null, CancelPhoneCopy);
             AddJob(TabGame, "Bitir", () => GameOn && !gameBusy ? "Oyun modu açık" : null, EndGame);
             AddJob(TabOutage, "Durdur", () => !OutageOn ? null : outageLog.Open != null && !outageLog.Open.Slow ? "İnternet kaydı: şu an kesik" : "İnternet kesintileri kaydediliyor", StopOutages);
+            // Kurulum basladiktan sonra durdurulmaz: o zaman yalnizca isin adi yazar (WorkName)
+            AddJob(TabDrivers, "Durdur", () => driverWorking && !driverSealed ? "Sürücü aranıyor ya da indiriliyor" : null, () => DriverCatalog.Stop = true);
             AddJob(TabDevices, "Durdur", () => devBusy ? "Ağ taranıyor" : null, () => Lan.Stop = true);
             AddJob(-1, "", WorkName, () => { });
             jobsReady = true;

@@ -104,10 +104,10 @@ namespace ArkaPlanBekcisi
         }
 
         /// Tasima kaydi listeden kaldirildi: geri alinmis sayilmaz, "geri alindi" yazilmaz (2.41)
-        public static void Left(OpenChange o)
+        public static void Left(OpenChange o, string detail = null)
         {
             Append(new[] { new JournalEntry { Time = DateTime.Now, Kind = "birak", Id = o.Id, Name = o.Name, Old = o.Old, New = o.New } });
-            Note(o.Name + " (kaydı kaldırıldı)", "Dosya olduğu yerde bırakıldı: " + o.New);
+            Note(o.Name + " (kaydı kaldırıldı)", detail ?? "Dosya olduğu yerde bırakıldı: " + o.New);
         }
 
         /// Su an yururlukte olanlari gunlukle karsilastirir: yeni olanlara "yapildi", kaybolanlara "geri alindi" yazar
@@ -188,6 +188,7 @@ namespace ArkaPlanBekcisi
             }
             WallChanges(all);
             SpaceChanges(all);
+            DriverChanges(all);
             foreach (KeyValuePair<string, string> k in Kept.Starting("sertifika|"))
             {
                 string[] p = k.Key.Split('|');
@@ -266,6 +267,7 @@ namespace ArkaPlanBekcisi
         string RunUndo(OpenChange o)
         {
             if (o.Admin && !IsAdmin && !PretendAdmin) return "yönetici izni gerekiyor";
+            if (o.Slow != null && o.Id.StartsWith(DriverRecord.Prefix)) return "sürücüler tek tek geri alınır; listeden seçip \"Seçileni geri al\" de";
             if (o.Slow != null) return "başka diskten kopyalanacağı için uzun sürer; listeden seçip \"Seçileni geri al\" de";
             try { o.Undo(); }
             catch (Exception x)
